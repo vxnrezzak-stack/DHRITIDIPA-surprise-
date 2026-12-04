@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHRITIDIPA - Special Surprise</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffb6d9, #c9a7ff, #ffd6e7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #713052;
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 35px #793d6744;
+}
+
+h1 {
+  color: #e04491;
+}
+
+.flowers {
+  font-size: 35px;
+  animation: float 2s infinite alternate;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 20px;
+  text-align: center;
+  border: 2px solid pink;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+button {
+  background: #e04491;
+  color: white;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.message {
+  background: #fff0f7;
+  border-radius: 18px;
+  padding: 18px;
+  line-height: 1.8;
+}
+
+#gift {
+  display: none;
+  animation: show 1s ease;
+}
+
+#error {
+  color: red;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="lock">
+    <div class="flowers">🌹 💗 🌸</div>
+
+    <h1>A Special Surprise</h1>
+
+    <p>Someone has a surprise for you!</p>
+
+    <p>Enter Your Secret PIN 🔐</p>
+
+    <input
+      type="password"
+      id="pin"
+      maxlength="4"
+      inputmode="numeric"
+      placeholder="Enter PIN"
+    >
+
+    <button onclick="unlock()">
+      Unlock My Gift ❤️
+    </button>
+
+    <p id="error"></p>
+  </div>
+
+  <div id="gift">
+
+    <div class="flowers">🌹 💐 🌷</div>
+
+    <h1>Hello DHRITIDIPA baby! 💗</h1>
+
+    <h2>🎁 Your Surprise Is Here 🎁</h2>
+
+    <div class="message">
+
+      <h2>A Special Message 💌</h2>
+
+      <p>
+        You are a wonderful person.
+        May your life always be filled
+        with happiness, beautiful memories
+        and endless smiles.
+      </p>
+
+      <h2>🌸 Stay Happy Always 🌸</h2>
+
+      <p>Keep Smiling! ❤️</p>
+
+    </div>
+
+    <br>
+
+    <div class="flowers">
+      💖 ✨ 🌹 ✨ 💖
+    </div>
+
+    <button onclick="celebrate()">
+      Open More Happiness 🎉
+    </button>
+
+    <p id="extra"></p>
+
+  </div>
+
+</div>
+
+<script>
+function unlock() {
+
+  let pin = document.getElementById("pin").value;
+
+  if (pin === "2013") {
+
+    document.getElementById("lock").style.display = "none";
+
+    document.getElementById("gift").style.display = "block";
+
+  } else {
+
+    document.getElementById("error").innerText =
+      "Wrong PIN! Try Again ❤️";
+
+  }
+}
+
+function celebrate() {
+
+  document.getElementById("extra").innerHTML =
+    "🌹🌹🌹 Lots of happiness for you! 🎁💗✨";
+
+}
+</script>
+
+</body>
+</html>
